@@ -63,7 +63,7 @@ export async function deleteUser(clerkId: string) {
     }
 }
 
-export async function updateCredits(userId: number, creditFee: number) {
+export async function updateCredits(userId: string, creditFee: number) {
     try {
         const [updatedUserCredits] = await db
             .update(users)

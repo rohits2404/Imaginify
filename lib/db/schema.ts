@@ -1,6 +1,6 @@
 import {
     pgTable,
-    serial,
+    uuid,
     integer,
     text,
     jsonb,
@@ -8,7 +8,7 @@ import {
 } from "drizzle-orm/pg-core";
 
 export const users = pgTable("users", {
-    id: serial("id").primaryKey(),
+    id: uuid("id").defaultRandom().primaryKey(),
     clerkId: text("clerk_id").notNull().unique(),
     email: text("email").notNull().unique(),
     username: text("username").notNull().unique(),
@@ -20,7 +20,7 @@ export const users = pgTable("users", {
 });
 
 export const images = pgTable("images", {
-    id: serial("id").primaryKey(),
+    id: uuid("id").defaultRandom().primaryKey(),
     title: text("title").notNull(),
     transformationType: text("transformation_type").notNull(),
     publicId: text("public_id").notNull(),
@@ -32,7 +32,7 @@ export const images = pgTable("images", {
     aspectRatio: text("aspect_ratio"),
     color: text("color"),
     prompt: text("prompt"),
-    authorId: integer("author_id").references(() => users.id, {
+    authorId: uuid("author_id").references(() => users.id, {
         onDelete: "cascade",
     }),
     createdAt: timestamp("created_at").notNull().defaultNow(),
@@ -43,13 +43,13 @@ export const images = pgTable("images", {
 });
 
 export const transactions = pgTable("transactions", {
-    id: serial("id").primaryKey(),
+    id: uuid("id").defaultRandom().primaryKey(),
     createdAt: timestamp("created_at").notNull().defaultNow(),
     stripeId: text("stripe_id").notNull().unique(),
     amount: integer("amount").notNull(),
     plan: text("plan"),
     credits: integer("credits"),
-    buyerId: integer("buyer_id").references(() => users.id, {
+    buyerId: uuid("buyer_id").references(() => users.id, {
         onDelete: "set null",
     }),
 });
