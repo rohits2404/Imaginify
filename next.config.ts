@@ -9,14 +9,13 @@ const nextConfig: NextConfig = {
             },
         },
     },
-
-    experimental: {
-        serverActions: {
-            allowedOrigins: [
-                "localhost:3000",
-                "upgraded-adventure-44g4gxgpgwqhqx5g-3000.app.github.dev",
-            ],
-        },
+    images: {
+        remotePatterns: [
+            {
+                protocol: "https",
+                hostname: "res.cloudinary.com",
+            },
+        ],
     },
 };
 

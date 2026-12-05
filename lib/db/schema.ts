@@ -27,7 +27,9 @@ export const images = pgTable("images", {
     secureURL: text("secure_url").notNull(),
     width: integer("width"),
     height: integer("height"),
-    config: jsonb("config"),
+
+    config: jsonb("config").$type<Transformations | null>(),
+
     transformationUrl: text("transformation_url"),
     aspectRatio: text("aspect_ratio"),
     color: text("color"),
